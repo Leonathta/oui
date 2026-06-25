@@ -1,0 +1,234 @@
+/* Compact player layout — progress, circular controls, foldable action cluster */
+
+.snp-root--compact .snp-main {
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.snp-root--compact .snp-song-info {
+  margin-top: -4px;
+}
+
+.snp-root--compact .snp-lyrics {
+  margin-top: -10px;
+}
+
+.snp-root--compact .snp-lyrics-viewport {
+  height: 96px;
+}
+
+.snp-root--compact .snp-lyrics-scroll {
+  padding: 36px 4px;
+}
+
+/* Progress — line + circular thumb */
+.snp-progress--compact {
+  padding: 0 0 4px;
+}
+
+.snp-progress--compact .snp-progress-hit {
+  padding: 16px 0;
+  margin: 0;
+}
+
+.snp-progress--compact .snp-progress-track {
+  height: 29px;
+}
+
+.snp-progress--compact .snp-progress-rail {
+  display: none;
+}
+
+.snp-progress--compact .snp-progress-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--progress-track);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.snp-progress--compact .snp-progress-thumb {
+  width: 29px;
+  height: 29px;
+  margin: -14.5px 0 0 -14.5px;
+  background: #d9d9d9;
+  border: none;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.snp-progress--compact .snp-progress-times {
+  display: none;
+}
+
+/* Playback — prev / play / next only */
+.snp-controls--compact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 4px 20px 8px;
+  background: transparent;
+}
+
+.snp-controls--compact .snp-control-btn {
+  width: auto;
+  height: auto;
+  opacity: 1;
+  padding: 0;
+}
+
+.snp-controls--compact .snp-control-btn--skip {
+  width: 29px;
+  height: 29px;
+}
+
+.snp-controls--compact .snp-skip-circle-icon {
+  width: 29px;
+  height: auto;
+  display: block;
+}
+
+.snp-controls--compact .snp-control-btn--play-circle {
+  width: 57px;
+  height: 57px;
+}
+
+.snp-controls--compact .snp-play-circle-icon {
+  width: 57px;
+  height: auto;
+  display: block;
+}
+
+/* Action bubble cluster — Figma 256×179 */
+.snp-crimson-cluster {
+  --cluster-w: min(270px, 84vw);
+  --cluster-base: 256;
+  --core-size: calc(var(--cluster-w) * 99 / var(--cluster-base));
+  --sat-size: calc(var(--cluster-w) * 70 / var(--cluster-base));
+  --hub-x: 47.07%;
+  --hub-y: 72.35%;
+
+  position: relative;
+  width: var(--cluster-w);
+  height: calc(var(--cluster-w) * 179 / var(--cluster-base));
+  margin: 12px auto 4px;
+}
+
+.snp-crimson-bubble {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.snp-crimson-bubble--sat {
+  width: var(--sat-size);
+  height: var(--sat-size);
+  left: var(--hub-x);
+  top: var(--hub-y);
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.2);
+  transition:
+    left 0.38s cubic-bezier(0.34, 1.25, 0.64, 1),
+    top 0.38s cubic-bezier(0.34, 1.25, 0.64, 1),
+    opacity 0.24s ease,
+    transform 0.32s cubic-bezier(0.34, 1.25, 0.64, 1);
+  transition-delay: 0ms, 0ms, 0ms, 0ms;
+}
+
+.snp-crimson-bubble svg.snp-crimson-icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: none;
+  stroke: none;
+  stroke-width: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.snp-root--compact .snp-crimson-icon circle {
+  stroke: none;
+}
+
+.snp-root--compact .snp-play-circle-icon,
+.snp-root--compact .snp-skip-circle-icon {
+  stroke: none;
+  fill: none;
+}
+
+/* Center hub */
+.snp-crimson-bubble--center {
+  left: var(--hub-x);
+  top: var(--hub-y);
+  width: var(--core-size);
+  z-index: 20;
+  transition: transform 0.22s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.snp-crimson-bubble--center:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+.snp-crimson-cluster--open .snp-crimson-bubble--center {
+  transform: translate(-50%, -50%) scale(1.02);
+}
+
+.snp-crimson-bubble-core {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #1e1616;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+}
+
+/* Satellite open / close states */
+.snp-crimson-cluster--open .snp-crimson-bubble--sat {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+  transition-delay: var(--sat-delay), var(--sat-delay), var(--sat-delay), var(--sat-delay);
+}
+
+.snp-crimson-cluster:not(.snp-crimson-cluster--open) .snp-crimson-bubble--sat {
+  transition-delay: calc(120ms - var(--sat-delay)), calc(120ms - var(--sat-delay)),
+    calc(120ms - var(--sat-delay)), calc(120ms - var(--sat-delay));
+}
+
+.snp-crimson-bubble--sat:active {
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+.snp-crimson-cluster--open .snp-crimson-bubble--note {
+  left: 11.13%;
+  top: 49.44%;
+  z-index: 11;
+}
+
+.snp-crimson-cluster--open .snp-crimson-bubble--tag {
+  left: 35.74%;
+  top: 15.92%;
+  z-index: 12;
+}
+
+.snp-crimson-cluster--open .snp-crimson-bubble--clip {
+  left: 88.48%;
+  top: 72.35%;
+  z-index: 14;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snp-crimson-bubble--sat,
+  .snp-crimson-bubble--center {
+    transition: none;
+  }
+}

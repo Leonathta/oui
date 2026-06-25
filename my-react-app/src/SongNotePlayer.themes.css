@@ -1,0 +1,202 @@
+/* ── Shared cassette tokens (do not use for page UI) ── */
+.snp-theme-olive,
+.snp-theme-cream-jazz,
+.snp-theme-burgundy,
+.snp-theme-dusty-blue,
+.snp-theme-mustard,
+.snp-theme-dusty-rose,
+.snp-theme-crimson {
+  --cassette-cream: #e9e4d6;
+  --cassette-black: #1a1a1a;
+  --cassette-font: Inter, "Helvetica Neue", Helvetica, "Arial Narrow", Arial, sans-serif;
+  --app-font: Inter, "SF Pro Display", "PingFang SC", system-ui, sans-serif;
+}
+
+/* Default: Olive Tape Archive */
+.snp-theme-olive {
+  --page-bg: #3f4a34;
+  --page-bg-top: #4e5a3f;
+  --page-bg-mid: #3f4a34;
+  --page-bg-bottom: #2f3828;
+
+  --title: #f3ebd8;
+  --subtitle: #c8b99f;
+  --accent: #d88a3d;
+
+  --icon: #e9e4d6;
+  --button-bg: #efe6d3;
+  --button-icon: #4e5a3f;
+
+  --progress-track: rgba(233, 228, 214, 0.22);
+  --progress-active: #d88a3d;
+  --progress-thumb: #f3ebd8;
+
+  --bottom-gradient: linear-gradient(180deg, transparent 0%, rgba(47, 56, 40, 0.72) 100%);
+  --nav-press: rgba(233, 228, 214, 0.1);
+  --accent-soft: rgba(216, 138, 61, 0.18);
+  --sheet-bg: #efe6d3;
+  --sheet-text: #1a1a1a;
+  --sheet-muted: #6f6253;
+}
+
+/* Theme A: Cream Jazz Club */
+.snp-theme-cream-jazz {
+  --page-bg: #ffffff;
+  --page-bg-top: #ffffff;
+  --page-bg-mid: #ffffff;
+  --page-bg-bottom: #ffffff;
+
+  --title: #1a1a1a;
+  --subtitle: #6f6253;
+  --accent: #b86a2d;
+
+  --icon: #3b3026;
+  --button-bg: #fff8ec;
+  --button-icon: #3b3026;
+
+  --progress-track: rgba(26, 26, 26, 0.18);
+  --progress-active: #b86a2d;
+  --progress-thumb: #fff8ec;
+
+  --bottom-gradient: transparent;
+  --nav-press: rgba(26, 26, 26, 0.06);
+  --accent-soft: rgba(184, 106, 45, 0.16);
+  --sheet-bg: #fff8ec;
+  --sheet-text: #1a1a1a;
+  --sheet-muted: #6f6253;
+}
+
+/* Theme B: Burgundy Velvet */
+.snp-theme-burgundy {
+  --page-bg: #3f181b;
+  --page-bg-top: #5a1f24;
+  --page-bg-mid: #3f181b;
+  --page-bg-bottom: #2a1416;
+
+  --title: #f3ebd8;
+  --subtitle: #c9b8a0;
+  --accent: #d9a441;
+
+  --icon: #e9e4d6;
+  --button-bg: #f7efe2;
+  --button-icon: #5a1f24;
+
+  --progress-track: rgba(233, 228, 214, 0.22);
+  --progress-active: #d9a441;
+  --progress-thumb: #f3ebd8;
+
+  --bottom-gradient: linear-gradient(180deg, transparent 0%, rgba(42, 20, 22, 0.75) 100%);
+  --nav-press: rgba(233, 228, 214, 0.1);
+  --accent-soft: rgba(217, 164, 65, 0.18);
+  --sheet-bg: #f7efe2;
+  --sheet-text: #1a1a1a;
+  --sheet-muted: #6f6253;
+}
+
+/* Theme C: Dusty Blue Note */
+.snp-theme-dusty-blue {
+  --page-bg: #243e49;
+  --page-bg-top: #314f5c;
+  --page-bg-mid: #243e49;
+  --page-bg-bottom: #172b33;
+
+  --title: #f1e8d5;
+  --subtitle: #bbaa94;
+  --accent: #d58a45;
+
+  --icon: #e9e4d6;
+  --button-bg: #f5ebdd;
+  --button-icon: #314f5c;
+
+  --progress-track: rgba(233, 228, 214, 0.2);
+  --progress-active: #d58a45;
+  --progress-thumb: #f1e8d5;
+
+  --bottom-gradient: linear-gradient(180deg, transparent 0%, rgba(23, 43, 51, 0.75) 100%);
+  --nav-press: rgba(233, 228, 214, 0.1);
+  --accent-soft: rgba(213, 138, 69, 0.18);
+  --sheet-bg: #f5ebdd;
+  --sheet-text: #1a1a1a;
+  --sheet-muted: #6f6253;
+}
+
+/* Theme D: Mustard Record Sleeve */
+.snp-theme-mustard {
+  --page-bg: #bd832f;
+  --page-bg-top: #d9a441;
+  --page-bg-mid: #bd832f;
+  --page-bg-bottom: #9d6f25;
+
+  --title: #1a1a1a;
+  --subtitle: #5b4631;
+  --accent: #8c2f2b;
+
+  --icon: #3a2a1f;
+  --button-bg: #fff4dd;
+  --button-icon: #1a1a1a;
+
+  --progress-track: rgba(26, 26, 26, 0.18);
+  --progress-active: #8c2f2b;
+  --progress-thumb: #fff4dd;
+
+  --bottom-gradient: linear-gradient(180deg, transparent 0%, rgba(157, 111, 37, 0.55) 100%);
+  --nav-press: rgba(26, 26, 26, 0.06);
+  --accent-soft: rgba(140, 47, 43, 0.16);
+  --sheet-bg: #fff4dd;
+  --sheet-text: #1a1a1a;
+  --sheet-muted: #5b4631;
+}
+
+/* Theme E: Dusty Rose Notebook */
+.snp-theme-dusty-rose {
+  --page-bg: #98665e;
+  --page-bg-top: #b98278;
+  --page-bg-mid: #98665e;
+  --page-bg-bottom: #7a4d48;
+
+  --title: #261b18;
+  --subtitle: #6e514a;
+  --accent: #f2d28c;
+
+  --icon: #3a2a25;
+  --button-bg: #fff1e5;
+  --button-icon: #7a4d48;
+
+  --progress-track: rgba(38, 27, 24, 0.18);
+  --progress-active: #f2d28c;
+  --progress-thumb: #fff1e5;
+
+  --bottom-gradient: linear-gradient(180deg, transparent 0%, rgba(122, 77, 72, 0.55) 100%);
+  --nav-press: rgba(38, 27, 24, 0.06);
+  --accent-soft: rgba(242, 210, 140, 0.22);
+  --sheet-bg: #fff1e5;
+  --sheet-text: #261b18;
+  --sheet-muted: #6e514a;
+}
+
+/* Theme F: Crimson Play */
+.snp-theme-crimson {
+  --page-bg: #b93e37;
+  --page-bg-top: #b93e37;
+  --page-bg-mid: #b93e37;
+  --page-bg-bottom: #b93e37;
+
+  --title: #f5ebe0;
+  --subtitle: rgba(245, 235, 224, 0.72);
+  --accent: #f2d28c;
+
+  --icon: #f5ebe0;
+  --button-bg: #d9d9d9;
+  --button-icon: #1e1616;
+
+  --progress-track: rgba(245, 235, 224, 0.28);
+  --progress-active: #f2d28c;
+  --progress-thumb: #d9d9d9;
+
+  --bottom-gradient: transparent;
+  --nav-press: rgba(245, 235, 224, 0.1);
+  --accent-soft: rgba(242, 210, 140, 0.2);
+  --sheet-bg: #f5ebe0;
+  --sheet-text: #1a1a1a;
+  --sheet-muted: #6f6253;
+}
